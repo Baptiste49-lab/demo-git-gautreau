@@ -93,3 +93,34 @@ $ git log --oneline --graph --all
 * a90ed49 init: journal du TP 5
 ```
 
+## Etape 15
+- Le rebase a ecarte mon commit amende X' (contenu deja present en amont via X) : ma correction de message n'a pas survecu. Elle devait se faire **avant le premier push** (etape 10), ou alors il fallait un nouveau commit.
+```text
+$ git rebase origin/main
+git : warning: skipped previously applied commit e3a29cb
+Au caractère Ligne:4 : 6
++ $rb=(git rebase origin/main 2>&1) | Out-String; $rb
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: skippe... commit e3a29cb:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+hint: use --reapply-cherry-picks to include skipped commits
+hint: Disable this message with "git config set advice.skippedCherryPicks false"
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+
+$ git push
+git : To https://github.com/Baptiste49-lab/demo-git-gautreau.git
+Au caractère Ligne:5 : 6
++ $ps=(git push 2>&1) | Out-String; $ps
++      ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...it-gautreau.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   fc674f1..2dccd09  main -> main
+```
+
+## Etape 18
+- Commit : https://github.com/Baptiste49-lab/demo-git-gautreau/commit/672366f45c300033f9c316f6fd2192a8bf3d5405
+- Issue : https://github.com/Baptiste49-lab/demo-git-gautreau/issues/1
+
