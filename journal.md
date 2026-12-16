@@ -45,3 +45,51 @@ $ git log --oneline --all --graph
 * a90ed49 init: journal du TP 5
 ```
 
+## Approfondissement - etape 11
+- Rejet de `git push` apres `--amend` (verbatim) :
+```text
+git : To https://github.com/Baptiste49-lab/demo-git-gautreau.git
+Au caractère Ligne:12 : 9
++ $rej = (git push 2>&1) | Out-String; $rej
++         ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...it-gautreau.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/Baptiste49-lab/demo-git-gautreau.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+## Etape 13 - pari (10:39)
+- Prediction avant `git push --force-with-lease` : **refus**. Mon `origin/main` pointe sur X, mais GitHub est sur B1 : le bail ne correspond plus, donc Git ne publie pas X' et B1 est protege.
+- Reponse de Git (verbatim) :
+```text
+git : To https://github.com/Baptiste49-lab/demo-git-gautreau.git
+Au caractère Ligne:5 : 5
++ $r=(git push --force-with-lease 2>&1) | Out-String; $r
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...it-gautreau.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ ! [rejected]        main -> main (stale info)
+error: failed to push some refs to 'https://github.com/Baptiste49-lab/demo-git-gautreau.git'
+```
+
+## Etape 14
+- Apres le fetch, `origin/main` pointe sur B1. Si je relancais `git push --force-with-lease` maintenant, le bail serait valide (origin/main = GitHub) : X' ecraserait B1 sans que je l'aie integre. B1 disparaitrait de GitHub.
+```text
+$ git log --oneline --graph --all
+* fc674f1 (origin/main, origin/HEAD) feat: ajoute IDEES.md (commit B1)
+* 9ea5431 docs: ajoute une ligne au REDME (commit X)
+| * e3a29cb (HEAD -> main) docs: ajoute une ligne au README (commit X)
+|/  
+* 502c9ef docs: journal du socle (etapes 3, 4, 7, 8)
+* 8c7887f docs: deuxieme modification du README en ligne
+* e41bec5 docs: modifie le README en ligne
+* 7bdafaa docs: ajoute le README
+* a90ed49 init: journal du TP 5
+```
+
